@@ -45,6 +45,7 @@ from src.data.stock_mapping import (
     canonicalize_foreign_stock_code,
     foreign_stock_english_aliases,
 )
+from src.services.market_symbol_utils import is_suffix_market_symbol
 from src.services.run_diagnostics import record_provider_run, record_provider_run_started
 
 logger = logging.getLogger(__name__)
@@ -2561,6 +2562,8 @@ class SearchService:
         code = canonicalize_foreign_stock_code(stock_code).strip()
         if not code:
             return False
+        if is_suffix_market_symbol(stock_code, "ch"):
+            return True
         # 美股：1-5个大写字母，可能包含点（如 BRK.B）
         if SearchService._US_STOCK_RE.match(code):
             return True

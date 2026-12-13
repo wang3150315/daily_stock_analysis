@@ -52,7 +52,7 @@ def validate_watchlist_code(
         raise ValueError("股票代码不能为空")
     if _STOCK_CODE_RE.fullmatch(stripped):
         return stripped
-    if is_suffix_market_symbol(stripped, "au"):
+    if is_suffix_market_symbol(stripped, "au") or is_suffix_market_symbol(stripped, "ch"):
         return stripped.upper()
     us_symbol = normalize_us_hyphen_symbol(stripped)
     if us_symbol:

@@ -275,7 +275,7 @@ def _legacy_market_group(stock_code: Any) -> str:
     if not code or code.lower() == "unknown":
         return "unknown"
     market = detect_market(code)
-    return market if market in {"cn", "hk", "us", "au"} else "unknown"
+    return market if market in {"cn", "hk", "us", "au", "ch"} else "unknown"
 
 
 def _legacy_audit_marker_specs(
@@ -688,6 +688,7 @@ _UNCOVERED_CAPITAL_FLOW_MARKETS = {
     "kr",
     "tw",
     "au",
+    "ch",
 }
 
 

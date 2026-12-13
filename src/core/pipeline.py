@@ -634,8 +634,8 @@ class StockAnalysisPipeline:
             )
 
             # 断点续传检查：如果最新可复用交易日的数据已存在，则跳过
-            if get_market_for_stock(code) == "au":
-                # Never reuse legacy ASX bars fetched under a China/US identity.
+            if get_market_for_stock(code) in {"au", "ch"}:
+                # Never reuse legacy ASX/SIX bars fetched under a China/US identity.
                 cached_rows = self.db.get_latest_data(code, days=60)
                 if any(getattr(row, "data_source", None) != "YfinanceFetcher" for row in cached_rows):
                     force_refresh = True
@@ -2520,7 +2520,7 @@ class StockAnalysisPipeline:
             market = "cn"
         else:
             market = get_market_for_stock(normalize_stock_code(code))
-        if market not in {"jp", "kr", "tw", "au"}:
+        if market not in {"jp", "kr", "tw", "au", "ch"}:
             return context
 
         try:
@@ -4204,6 +4204,7 @@ class StockAnalysisPipeline:
             "kr": (".KS", ".KQ"),
             "tw": (".TW", ".TWO"),
             "au": (".AX",),
+            "ch": (".SW",),
             "us": (".US",),
         }
         market_suffixes = suffixes_by_market.get(market_norm, ())
@@ -4486,17 +4487,17 @@ class StockAnalysisPipeline:
             
             if not success:
                 logger.warning(f"[{code}] Data fetch failed: {error}")
-                # ASX is fail-closed: no invented neutral rating after data failure.
-                if get_market_for_stock(code) == "au":
+                # ASX/SIX are fail-closed: no invented neutral rating after data failure.
+                if get_market_for_stock(code) in {"au", "ch"}:
                     return None
                 # 即使获取失败，也尝试用已有数据分析
             else:
                 self._emit_progress(16, f"{code}：行情数据准备完成")
             
-            if get_market_for_stock(code) == "au":
+            if get_market_for_stock(code) in {"au", "ch"}:
                 cached_rows = self.db.get_latest_data(code, days=60)
                 if not cached_rows or any(getattr(row, "data_source", None) != "YfinanceFetcher" for row in cached_rows):
-                    logger.error("[%s] ASX history missing or contains untrusted legacy providers; refusing analysis", code)
+                    logger.error("[%s] Offshore history missing or contains untrusted legacy providers; refusing analysis", code)
                     return None
 
             # Step 2: AI 分析

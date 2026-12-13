@@ -6,7 +6,7 @@ A-share ETFs currently lack capital-flow coverage. When the status is `not_suppo
 
 ## US and Uncovered Offshore Markets (US / JP / KR / TW / AU)
 
-Stock fundamentals in US, Japan, South Korea, Taiwan, and Australia currently lack a capital-flow provider. When capital flow is marked `not_supported`, the report's structured decision diagnostics record this limitation and the capital-flow guard leaves the buy recommendation and score intact. If a capital-flow request fails or returns missing data, the guard still downgrades buy recommendations that lack capital-flow confirmation.
+Stock fundamentals in US, Japan, South Korea, Taiwan, Australia, and Switzerland currently lack a capital-flow provider. When capital flow is marked `not_supported`, the report's structured decision diagnostics record this limitation and the capital-flow guard leaves the buy recommendation and score intact. If a capital-flow request fails or returns missing data, the guard still downgrades buy recommendations that lack capital-flow confirmation.
 
 ## Japan / South Korea Stock Suffix-Only MVP (Issue #1718, Refs #1718)
 
@@ -151,3 +151,10 @@ Rollback: Revert Portfolio `data_quality`/`limitations` and alert enum bounds, o
 - ASX tickers require the explicit Yahoo `.AX` suffix (such as `BHP.AX`, `A2M.AX`, `A200.AX`) and resolve to market `au`; bare symbols are never auto-mapped to Australian securities.
 - Single-stock analysis, Portfolio (partial valuation), DecisionSignal market filtering, and Market Review (S&P/ASX 200 `^AXJO` and All Ordinaries `^AORD`) all accept `au`; `MARKET_REVIEW_REGION=au` or subsets like `cn,au` are supported, and `both` covers all seven markets (`cn,hk,us,jp,kr,tw,au`).
 - Market Light alerts, market breadth, capital flows, and sector leaderboards remain disabled (`not_supported`) for `au`. Full data, calendar (`XASX` / `Australia/Sydney`), and boundary details live in [Australian ASX Market Support](asx_support.md).
+
+## Swiss SIX Exchange (Market `ch`, Suffix-Only)
+
+- Swiss SIX tickers require the explicit Yahoo Finance `.SW` suffix (such as `ABBN.SW`, `NESN.SW`, `NOVN.SW`, `ROG.SW`) and resolve to market `ch`; bare symbols are never auto-mapped to Swiss securities.
+- Daily bars, best-effort quotes, and fundamentals route exclusively through `YfinanceFetcher`, bypassing China-only providers and chip-distribution endpoints; the trading calendar uses `XSWX / Europe/Zurich`.
+- Quoted prices are labeled in CHF while preserving financial statement `financialCurrency` (e.g., USD or EUR for global multinationals). English news search queries, cross-asset context (`^SSMI`, `^GSPC`, `CHF=X`), DecisionSignal extraction, and Portfolio (partial valuation) all accept `ch`.
+- Standalone market review (`MARKET_REVIEW_REGION` stays at seven markets), Market Light alerts, market breadth, capital flows, and sector leaderboards remain out of scope.

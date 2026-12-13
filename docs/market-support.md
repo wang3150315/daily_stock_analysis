@@ -6,7 +6,7 @@ A 股 ETF 暂不提供该资金流数据。标记为 `not_supported` 时，决�
 
 ## 美股及无资金流源境外市场（US / JP / KR / TW / AU）
 
-当前美股及日股、韩股、台股、澳股的个股基本面链路不提供资金流数据。资金流标记为 `not_supported` 时，报告的结构化决策诊断记录该限制，资金流护栏不会因此降级买入结论或调整评分。若资金流取数失败或返回缺失数据，护栏仍会对缺少资金面确认的买入结论执行谨慎降级。
+当前美股及日股、韩股、台股、澳股、瑞士股的个股基本面链路不提供资金流数据。资金流标记为 `not_supported` 时，报告的结构化决策诊断记录该限制，资金流护栏不会因此降级买入结论或调整评分。若资金流取数失败或返回缺失数据，护栏仍会对缺少资金面确认的买入结论执行谨慎降级。
 
 ## 日本/韩国个股 suffix-only MVP（Issue #1718，Refs #1718）
 
@@ -161,3 +161,10 @@ Portfolio 允许 JP/KR 账户、交易和持仓快照进入现有链路，但会
 - 澳股使用 Yahoo 后缀 `.AX`（如 `BHP.AX`、`A2M.AX`、`A200.AX`），市场标识为 `au`；裸代码不会自动当作澳股。
 - 个股分析、Portfolio（partial valuation）、决策信号市场筛选与大盘复盘（S&P/ASX 200 与 All Ordinaries）均接受 `au`；`MARKET_REVIEW_REGION=au` 或 `cn,au` 等子集可用，`both` 覆盖七个市场 `cn,hk,us,jp,kr,tw,au`。
 - 不放开 Market Light 告警，不提供市场宽度、资金流或板块排行。数据、日历与限制详见 [澳大利亚 ASX 市场支持](asx_support.md)。
+
+## 瑞士股 SIX（市场 `ch`，Suffix-Only）
+
+- 瑞士证券使用显式 Yahoo Finance `.SW` 后缀（如 `ABBN.SW`、`NESN.SW`、`NOVN.SW`、`ROG.SW`），市场标识为 `ch`；裸代码不会自动当作瑞士股。
+- 个股日线、基础报价与基本面均经由 `YfinanceFetcher` 获取，自动跳过 A 股专属数据源与筹码分布；交易日历注册为 `XSWX / Europe/Zurich`。
+- 报价以瑞郎（CHF）标注，财务报表保留来源币种 `financialCurrency`（例如跨国企业常以 USD/EUR 披露财报）；英文新闻检索、跨资产上下文（`^SSMI`、`^GSPC`、`CHF=X`）、DecisionSignal 与 Portfolio（partial valuation）均已接入 `ch`。
+- 不提供大盘复盘独立区域（`MARKET_REVIEW_REGION` 保持七市场不变）、Market Light 告警、市场宽度、资金流或板块排行。

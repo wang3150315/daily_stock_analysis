@@ -40,7 +40,7 @@ except ImportError:
 # Market -> exchange code (exchange-calendars)
 MARKET_EXCHANGE = {
     "cn": "XSHG", "hk": "XHKG", "us": "XNYS", "jp": "XTKS",
-    "kr": "XKRX", "tw": "XTAI", "au": "XASX",
+    "kr": "XKRX", "tw": "XTAI", "au": "XASX", "ch": "XSWX",
 }
 
 # Market -> IANA timezone for "today"
@@ -52,6 +52,7 @@ MARKET_TIMEZONE = {
     "kr": "Asia/Seoul",
     "tw": "Asia/Taipei",
     "au": "Australia/Sydney",
+    "ch": "Europe/Zurich",
 }
 
 # P0 market phase baseline (Issue #1386). This is an intentionally small
@@ -71,6 +72,8 @@ _CLOSING_AUCTION_WINDOW_MINUTES = {
     # XASX describes regular trading, not the later ASX closing auction.
     # Do not invent a pre-close auction window from another market's rules.
     "au": 0,
+    # SIX Swiss Exchange (XSWX) closing auction runs 17:20-17:30 Zurich time.
+    "ch": 10,
 }
 
 # ASX's published cash-market CSPA ends at 16:11 Sydney time. XASX currently
@@ -697,7 +700,9 @@ def compute_effective_region(
         '': all relevant markets closed, skip market review
         'cn' | 'hk' | 'us' | 'jp' | 'kr' | 'tw' | 'au': effective subset for today
     """
-    markets = tuple(MARKET_EXCHANGE)
+    from src.utils.market_review_region import MARKET_REVIEW_REGION_ORDER
+
+    markets = MARKET_REVIEW_REGION_ORDER
     normalized = (config_region or "cn").strip().lower()
     if not normalized:
         normalized = "cn"

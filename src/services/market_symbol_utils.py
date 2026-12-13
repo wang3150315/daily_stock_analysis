@@ -32,6 +32,7 @@ class SuffixMarketSpec:
 
 _SUFFIX_MARKET_SPECS: tuple[SuffixMarketSpec, ...] = (
     SuffixMarketSpec("au", ("AX",), (1, 2, 3, 4, 5, 6), alphanumeric=True),
+    SuffixMarketSpec("ch", ("SW",), (1, 2, 3, 4, 5, 6), alphanumeric=True),
     SuffixMarketSpec("jp", ("T",), (4, 5), alnum_lengths=(4, 5)),
     SuffixMarketSpec("kr", ("KS", "KQ"), (6,)),
     # Taiwan support mirrors the same suffix-only pattern; keep it here so the

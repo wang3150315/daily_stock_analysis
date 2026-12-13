@@ -890,8 +890,9 @@ class YfinanceFetcher(BaseFetcher):
             or self._is_jp_kr_suffix_stock(stock_code)
             or self._is_tw_suffix_stock(stock_code)
             or is_suffix_market_symbol(stock_code, "au")
+            or is_suffix_market_symbol(stock_code, "ch")
         ):
-            logger.debug(f"[Yfinance] {stock_code} is not a supported US, HK, or JP/KR/TW symbol, skipping")
+            logger.debug(f"[Yfinance] {stock_code} is not a supported US, HK, or offshore suffix symbol, skipping")
             return None
 
         try:

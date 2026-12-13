@@ -58,6 +58,10 @@ _MARKET_ROLES = {
         "zh": "澳大利亚 ASX 证券",
         "en": "Australian ASX security",
     },
+    "ch": {
+        "zh": "瑞士 SIX 证券",
+        "en": "Swiss SIX security",
+    },
     "cn": {
         "zh": " A 股",
         "en": "China A-shares",
@@ -108,6 +112,20 @@ _MARKET_GUIDELINES = {
             "If the type is unknown, say so; do not guess from the ticker/name or treat an ETF as an operating company.\n"
             "- The calendar approximates regular trading only, not exact opening/closing auction "
             "boundaries or final daily-bar availability."
+        ),
+    },
+    "ch": {
+        "zh": (
+            "- 本次分析对象为 **瑞士 SIX 交易所上市证券**（Yahoo Finance `.SW` 后缀）。\n"
+            "- 行情与价格点位按瑞郎（CHF）解释；财务报表必须保留来源币种 `financialCurrency`（例如许多跨国瑞士公司以 USD 或 EUR 披露财报），不可一律改标为 CHF 或人民币。交易日期与时间使用 Europe/Zurich（苏黎世，含夏令时）。\n"
+            "- 使用瑞士/欧洲市场语境，关注瑞郎汇率（USD/CHF、EUR/CHF）、瑞士央行政策与行业周期；不要套用美股 NYSE/NASDAQ 交易时段、SEC 制度或 A 股涨跌停、T+1、北向资金、龙虎榜等规则。\n"
+            "- 根据可靠元数据区分公司股票与 ETF：股票关注公司基本面，ETF 关注持仓、基准、费用与折溢价；类型未知时明确说明。"
+        ),
+        "en": (
+            "- This analysis covers a **Swiss SIX Exchange-listed security** (Yahoo Finance `.SW` suffix).\n"
+            "- Interpret quoted prices and technical levels in CHF; preserve financial statement financialCurrency (many Swiss multinationals report in USD or EUR), never silently relabel it CHF or CNY. Use trading dates/times in Europe/Zurich (including daylight saving).\n"
+            "- Use Swiss/European market context (CHF FX, SNB policy, sector cycles); do not apply US NYSE/NASDAQ sessions or SEC rules, or China A-share price limits, T+1 restrictions, Northbound flows, or Dragon Tiger lists.\n"
+            "- Distinguish company stocks from ETFs using reliable instrument metadata; state clearly if instrument type is unknown."
         ),
     },
     "cn": {
